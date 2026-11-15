@@ -1,4 +1,4 @@
-# TAA 1.0.1-rc37 · 公测
+# TAA 1.0.1 · 公测
 
 TAA 是装在一台电脑上的 **本地 Agent 宿主 + 对等协作节点**。
 
@@ -90,7 +90,7 @@ bash /tmp/taa-install.sh
 把下面整段粘贴给 IDE 的 Agent：
 
 ```text
-请在本机安装 TAA 公测包（版本与校验和以 release-manifest.json 为准，当前 1.0.1-rc37）：
+请在本机安装 TAA 公测包（版本与校验和以 release-manifest.json 为准，当前 1.0.1）：
 
 curl -fsSL https://raw.githubusercontent.com/jiyanjiang/team_ai_alice/main/install.sh -o /tmp/taa-install.sh && bash /tmp/taa-install.sh
 
@@ -196,12 +196,12 @@ Windows：装到用户目录下（不要用 C:\Program Files）
 ## 版本与包
 
 ```text
-产品：TAA 1.0.1-rc37
+产品：TAA 1.0.1
 runtime：2.2.53（`/version` 的冻结排障字段，不代表当前版本）
 本地入口：http://127.0.0.1:6080/app
 公测中心：https://alice.loomsci.com
-包：releases/taa-1.0.1-rc37.tar.gz（4,116,134 bytes）
-SHA256：59ee06c34ae3dfec89d0b23c06df77c2f2eb4e4ac8790b56a233a47d846c6c69
+包：releases/taa-1.0.1.tar.gz（4,116,216 bytes）
+SHA256：4c62bca0404f7bce462a87647849e894651cbc2a5c25d262035e78ede5902ec0
 ```
 
 以上四项与 `release-manifest.json` 一致；安装器直接读该清单，不另存副本。
@@ -209,9 +209,9 @@ SHA256：59ee06c34ae3dfec89d0b23c06df77c2f2eb4e4ac8790b56a233a47d846c6c69
 校验（只校验你手上这个包，不要求把历史上所有包都下下来）：
 
 ```bash
-shasum -a 256 releases/taa-1.0.1-rc37.tar.gz
+shasum -a 256 releases/taa-1.0.1.tar.gz
 # 或从清单里取这一行来比对
-grep taa-1.0.1-rc37.tar.gz SHA256SUMS
+grep taa-1.0.1.tar.gz SHA256SUMS
 ```
 
 ---

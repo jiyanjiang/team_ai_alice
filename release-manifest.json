@@ -1,9 +1,9 @@
 {
   "product": "TAA",
-  "version": "1.0.1-rc37",
-  "file": "taa-1.0.1-rc37.tar.gz",
-  "bytes": 4116134,
-  "sha256": "59ee06c34ae3dfec89d0b23c06df77c2f2eb4e4ac8790b56a233a47d846c6c69",
+  "version": "1.0.1",
+  "file": "taa-1.0.1.tar.gz",
+  "bytes": 4116216,
+  "sha256": "4c62bca0404f7bce462a87647849e894651cbc2a5c25d262035e78ede5902ec0",
   "center": "https://alice.loomsci.com",
   "install": "bash install.sh",
   "requires": {
@@ -18,6 +18,7 @@
     "research.ask"
   ],
   "rollback": [
+    "taa-1.0.1-rc37.tar.gz",
     "taa-1.0.1-rc36.tar.gz",
     "taa-1.0.1-rc35.tar.gz",
     "taa-1.0.1-rc34.tar.gz",
@@ -56,8 +57,7 @@
     "taa-1.0.0-beta.12.tar.gz",
     "taa-1.0.0-beta.13.tar.gz",
     "taa-1.0.0-beta.14.tar.gz",
-    "taa-1.0.0-beta.15.tar.gz",
-    "taa-1.0.0-beta.16.tar.gz"
+    "taa-1.0.0-beta.15.tar.gz"
   ],
   "public_package": true
 }
