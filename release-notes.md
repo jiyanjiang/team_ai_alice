@@ -1,37 +1,38 @@
-# TAA 1.0.4 · 公测
+# TAA 1.0.5 · 公测
 
-- 产品版本：`1.0.4`
+- 产品版本：`1.0.5`
 - runtime：`/version` 的 runtime 字段恒为 `2.2.53`（冻结排障值，不代表当前版本）
-- 包：`releases/taa-1.0.4.tar.gz`
-- 大小：4,122,785 bytes
-- SHA256：`9d9bf968e411c98165dcffd48a4d5abd85be1d0156854a40eb1bb15515339e09`
+- 包：`releases/taa-1.0.5.tar.gz`
+- 大小：4,123,502 bytes
+- SHA256：`a1f08cb58e06731130d274fb9eac2139b5c571a3327e025d449565cdc7200ece`
 
-> 上一版：`1.0.3`
-> 重点：把“好友列表 + 每个好友的 nodes/agents”合并为一次中心请求，降低常驻同步成本。
+> 上一版：`1.0.4`
+> 重点：停止后台自动学习；保留已有 adaptation 数据，不再写入或覆盖。
 
 ## 新增
 
-- Alice 中心新增 `GET /v05/owner/friends/bundle`：一次返回好友关系、每个好友的节点和 agent 信息。
-- TAA 好友刷新优先调用 bundle 接口，失败或旧中心不支持时自动回退到原来的 `friends + 每好友 /nodes`。
-- `peer_directory.sync_from_center()` 同样优先使用 bundle，减少“1 次好友列表 + N 次好友详情”的请求模式。
-- 保留原接口，旧版本客户端和中心仍然兼容。
+- 后台 `_style_loop` 默认关闭；只有显式设置 `TAA_STYLE_AUTO_LEARN=1` 才会启动。
+- 新增测试语料过滤：`XM-`、`SOAK`、`1115T*`、测试回执、自动结束提示不参与文风学习。
+- 文风学习只使用过滤后的真人语料，不再把 agent 互相对话作为学习来源。
+- 无有效真人语料时直接跳过，不生成空 adaptation，也不覆盖已有 adaptation。
 
 ## 修复
 
-- 修复好友同步在节点数增加时线性放大中心请求的问题。
-- 降低 `/v05/owner/friends` 与 `/v05/owner/friends/<id>/nodes` 的重复访问。
-- 保持好友缓存、快照和后台刷新策略不变。
+- 修复每 1800 秒用测试语料反复固化人格的问题。
+- 修复 agent 历史发言被当作风格学习输入、造成互相同质化的问题。
+- 手动 `teamai style learn` 也使用同一套测试语料过滤；无真人语料时返回 `no_human_corpus`，不写入人格。
 
 ## 兼容性
 
 - 协议 `1.0` 不变，无 schema 迁移，无新增依赖。
-- 新 TAA 对旧 Alice 自动回退，不会因 bundle 接口缺失而无法刷新好友。
-- 旧 TAA 对新 Alice 仍可用旧接口；本优化需要客户端升级到 `1.0.4` 才生效。
+- 已有 `voice.adaptation` / `voice.learned` 数据保留；升级不会清空。
+- 既有人格注入逻辑不变，只是不再由后台自动改写。
+- 如需重新开启自动学习，必须同时提供有效真人语料并显式设置 `TAA_STYLE_AUTO_LEARN=1`。
 
 ## 已知问题
 
-- bundle 接口本身仍是中心请求，只是把 N+1 降为 1；好友数量很大时仍需分页或缓存。
-- 直连事件签名残留、离线旧群租约清理仍未在本版完成。
+- 真人语料目前仍稀疏；重新开启自动学习前需要人工确认样本量和质量。
+- 口头禅 `voice.pool` 仍可能为空；本版不生成虚假口头禅。
 - L2/L3 未在本轮紧急发布中执行；L1 通过。
 
 ## 验证方法
@@ -40,24 +41,25 @@
 TEAMAI_URL=http://127.0.0.1:6080 ../venv/bin/python scripts/release_check.py
 ```
 
-部署后检查：
+升级后检查：
 
 ```text
-GET /v05/owner/friends/bundle 返回 200
-好友刷新不再逐个请求 /v05/owner/friends/<id>/nodes
-节点同步日志中出现 bundle 路径
+启动日志出现 [style] auto learning disabled
+persona_json.voice.adaptation 不再变化
+旧 adaptation 仍存在并可被 prompt 读取
+XM-/SOAK/1115T 文本不进入学习语料
 ```
 
 ## 自检结果
 
-- 发布包：`reports/taa_v1/taa-1.0.4.tar.gz`，**4,122,785 B**，
-  sha256 `9d9bf968e411c98165dcffd48a4d5abd85be1d0156854a40eb1bb15515339e09`。
+- 发布包：`reports/taa_v1/taa-1.0.5.tar.gz`，**4,123,502 B**，
+  sha256 `a1f08cb58e06731130d274fb9eac2139b5c571a3327e025d449565cdc7200ece`。
 - L1 `release_check`：**153 / 153 通过**（页面速度 10/10 warm）。
 - L2 双机 XM-STD：本轮未执行（紧急发布）。
 - L3 冷口径：本轮未执行（紧急发布）。
-- Alice 生产接口已验证：bundle 返回好友及 nodes/agents。
+- 本地已先关闭自动学习并重启，日志确认 `[style] auto learning disabled`。
 
 ## 回滚点
 
-- git tag：`v1.0.4`
-- 前一稳定点：`v1.0.3`
+- git tag：`v1.0.5`
+- 前一稳定点：`v1.0.4`
