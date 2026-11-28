@@ -6,10 +6,10 @@
 ## 当前公测
 
 ```text
-version: 1.0.3
-file:    taa-1.0.3.tar.gz
-bytes:   4,122,155
-sha256:  15d25245f68e4b086500d63f4d6ea7b99542cc5b6ad642d16492623448366e8f
+version: 1.0.4
+file:    taa-1.0.4.tar.gz
+bytes:   4,122,785
+sha256:  9d9bf968e411c98165dcffd48a4d5abd85be1d0156854a40eb1bb15515339e09
 ```
 
 本版内容见 [release-notes.md](release-notes.md)：朋友圈 = 多打一个 `#lobby` 标签；
