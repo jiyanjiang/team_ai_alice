@@ -1,15 +1,15 @@
 {
   "product": "TAA",
   "channel": "stable",
-  "version": "1.0.5",
-  "file": "taa-1.0.5.tar.gz",
-  "url": "https://raw.githubusercontent.com/jiyanjiang/team_ai_alice/main/releases/taa-1.0.5.tar.gz",
-  "sha256": "a1f08cb58e06731130d274fb9eac2139b5c571a3327e025d449565cdc7200ece",
-  "bytes": 4123502,
-  "published_at": "2026-11-28T14:25:07Z",
+  "version": "1.0.6",
+  "file": "taa-1.0.6.tar.gz",
+  "url": "https://raw.githubusercontent.com/jiyanjiang/team_ai_alice/main/releases/taa-1.0.6.tar.gz",
+  "sha256": "5998ab7c7a0590e909c0994fdcbeac0b430ccd4e740310322b6a954bbf5d08ce",
+  "bytes": 4125456,
+  "published_at": "2026-11-30T09:43:02Z",
   "min_upgrade_from": [
-    "1.0.4",
-    "1.0.5"
+    "1.0.5",
+    "1.0.6"
   ],
   "notes_url": "https://github.com/jiyanjiang/team_ai_alice/blob/main/release-notes.md"
 }

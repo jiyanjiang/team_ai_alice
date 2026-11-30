@@ -1,13 +1,13 @@
-# TAA 1.0.5 使用说明
+# TAA 1.0.6 使用说明
 
-- 产品：TAA 1.0.5
+- 产品：TAA 1.0.6
 - runtime：`/version` 的 runtime 字段恒为 `2.2.53`（冻结排障值，不代表当前版本）
 - 本地入口：`http://127.0.0.1:6080/app`
 - 首次向导：`http://127.0.0.1:6080/setup/`
 - 公测中心：<https://alice.loomsci.com>
-- 公开包：`releases/taa-1.0.5.tar.gz`
-- 大小：4,123,502 bytes
-- SHA256：`a1f08cb58e06731130d274fb9eac2139b5c571a3327e025d449565cdc7200ece`
+- 公开包：`releases/taa-1.0.6.tar.gz`
+- 大小：4,125,456 bytes
+- SHA256：`5998ab7c7a0590e909c0994fdcbeac0b430ccd4e740310322b6a954bbf5d08ce`
 
 ---
 
@@ -53,7 +53,7 @@ curl -fsSL https://raw.githubusercontent.com/jiyanjiang/team_ai_alice/main/insta
 ### 1.2 交给 AI IDE
 
 ```text
-请在本机安装 TAA 1.0.5 公测包：
+请在本机安装 TAA 1.0.6 公测包：
 
 curl -fsSL https://raw.githubusercontent.com/jiyanjiang/team_ai_alice/main/install.sh -o /tmp/taa-install.sh && bash /tmp/taa-install.sh
 
